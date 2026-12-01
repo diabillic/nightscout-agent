@@ -79,7 +79,7 @@ def test_stale_alert_once_then_back(tmp_path):
     assert len(a.outbox.sent) == 1
     msg = a.outbox.sent[0]
     assert msg.title == "⚠️ No new glucose readings for 40 minutes" and msg.level == "warning"
-    assert "Last reading 132 ↘ at 13:20" in text(msg)
+    assert "Last reading 132 ↘ at 1:20 PM" in text(msg)
     a.ns.latest_reading = Reading(now + 300, 128, "Flat")
     a.check_stale(now + 360)
     assert titles(a)[-1] == "✅ Glucose readings are back after 45 m"

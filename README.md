@@ -14,24 +14,24 @@ settings. No data goes anywhere but your Discord.
 
 ## The reports
 
-Days run midnight to midnight in `TIMEZONE` (default `America/New_York`), split into overnight (00–06),
-morning (06–12), afternoon (12–18) and evening (18–24). Ranges come from the site's own settings (target
+Days run midnight to midnight in `TIMEZONE` (default `America/New_York`), split into overnight (12–6 AM),
+morning (6 AM–12 PM), afternoon (12–6 PM) and evening (6 PM–12 AM). Times are in 12-hour format. Ranges come from the site's own settings (target
 bottom and top, and its low and high alarm lines).
 
 ```
 🩸 Mon Nov 30 · 78% in range (7-day avg 74%)
 
 ⏰ When it happened
-Overnight 00–06 · avg 112 · 96% in range · low 03:10–03:40 (lowest 61)
-Morning 06–12 · avg 141 · 88% in range
-Afternoon 12–18 · avg 150 · 80% in range
-Evening 18–24 · avg 196 · 52% in range · high 19:40–22:15 (peak 284)
+Overnight 12–6 AM · avg 112 · 96% in range · low 3:10–3:40 AM (lowest 61)
+Morning 6 AM–12 PM · avg 141 · 88% in range
+Afternoon 12–6 PM · avg 150 · 80% in range
+Evening 6 PM–12 AM · avg 196 · 52% in range · high 7:40–10:15 PM (peak 284)
 
 📉 Lows
-03:10–03:40 · 30 min · lowest 61
+3:10–3:40 AM · 30 min · lowest 61
 
 📈 Highs
-19:40–22:15 · 2 h 35 min · peak 284
+7:40–10:15 PM · 2 h 35 min · peak 284
 
 📊 Scorecard
 In range 78% · below 70 2% (under 55 0%) · above 180 20% (over 260 3%)

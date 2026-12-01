@@ -20,7 +20,7 @@ from .config import Config
 from .findings import Finding
 from .nightscout import Nightscout, NightscoutError, Reading
 from .notice import ICONS, Message, Outbox, Section
-from .reports import Days, daily, monthly, weekly
+from .reports import Days, clock, daily, monthly, weekly
 from .state import State
 from .stats import day_bounds, period_bounds, summarize
 
@@ -142,8 +142,7 @@ class Agent:
 
     def describe(self, r: Reading) -> str:
         arrow = ARROWS.get(r.direction, "")
-        when = datetime.fromtimestamp(r.ts, self.cfg.tz).strftime("%H:%M")
-        return f"{r.sgv}{' ' + arrow if arrow else ''} at {when}"
+        return f"{r.sgv}{' ' + arrow if arrow else ''} at {clock(r.ts, self.cfg.tz)}"
 
     def say_stale(self, latest: Reading | None, age: float | None) -> None:
         if latest is None:

@@ -36,11 +36,11 @@ def test_daily_title_and_blocks():
     msg = daily(D, sample_day(), prior(74), [], TH, NY)
     assert msg.title == "🩸 Mon Nov 30 · 87% in range (7-day avg 74%)"
     overnight = section(msg, "⏰ When it happened").lines[0]
-    assert overnight.startswith("Overnight 00–06 · avg ") and overnight.endswith(" · low 03:10–03:40 (lowest 61)")
+    assert overnight.startswith("Overnight 12–6 AM · avg ") and overnight.endswith(" · low 3:10–3:40 AM (lowest 61)")
     evening = section(msg, "⏰ When it happened").lines[-1]
-    assert evening.startswith("Evening 18–24") and evening.endswith(" · high 19:40–22:15 (peak 284)")
-    assert section(msg, "📉 Lows").lines == ["03:10–03:40 · 30 min · lowest 61"]
-    assert section(msg, "📈 Highs").lines == ["19:40–22:15 · 2 h 35 min · peak 284"]
+    assert evening.startswith("Evening 6 PM–12 AM") and evening.endswith(" · high 7:40–10:15 PM (peak 284)")
+    assert section(msg, "📉 Lows").lines == ["3:10–3:40 AM · 30 min · lowest 61"]
+    assert section(msg, "📈 Highs").lines == ["7:40–10:15 PM · 2 h 35 min · peak 284"]
     card = section(msg, "📊 Scorecard").lines
     assert card[0] == "In range 87% · below 70 2% (under 55 0%) · above 180 11% (over 260 0%)"
     assert card[1].startswith("Average ") and "estimated A1c" in card[1] and card[1].endswith("sensor data 100%")
@@ -122,3 +122,11 @@ def test_no_advice_words():
         text = (msg.title + " " + msg.markdown()).lower()
         for word in ("should", "consider", " try", "recommend"):
             assert word not in text
+
+
+def test_span_across_midnight_and_noon():
+    from nightscout_agent.reports import span
+    from nightscout_agent.stats import Episode
+    assert span(Episode("high", at(D, 23, 40), at(D, 23, 40) + 35 * 60, 250), NY) == "11:40 PM–12:15 AM"
+    assert span(Episode("high", at(D, 11, 30), at(D, 12, 45), 250), NY) == "11:30 AM–12:45 PM"
+    assert span(Episode("low", at(D, 0, 5), at(D, 0, 25), 60), NY) == "12:05–12:25 AM"

@@ -24,12 +24,19 @@ def short(d: date) -> str:
     return f"{d:%b} {d.day}"
 
 
-def hm(ts: float, tz: ZoneInfo) -> str:
-    return datetime.fromtimestamp(ts, tz).strftime("%H:%M")
+BLOCK_HOURS = {"overnight": "12–6 AM", "morning": "6 AM–12 PM", "afternoon": "12–6 PM", "evening": "6 PM–12 AM"}
+
+
+def clock(ts: float, tz: ZoneInfo) -> str:
+    """12-hour time: 3:10 AM."""
+    t = datetime.fromtimestamp(ts, tz)
+    return f"{t.hour % 12 or 12}:{t.minute:02d} {'AM' if t.hour < 12 else 'PM'}"
 
 
 def span(e: Episode, tz: ZoneInfo) -> str:
-    return f"{hm(e.start, tz)}–{hm(e.end, tz)}"
+    """3:10–3:40 AM, or 11:40 PM–12:15 AM when it crosses noon or midnight."""
+    a, b = clock(e.start, tz), clock(e.end, tz)
+    return f"{a[:-3]}–{b}" if a[-2:] == b[-2:] else f"{a}–{b}"
 
 
 def duration(minutes: int) -> str:
@@ -103,11 +110,11 @@ def daily(day: date, readings: list[Reading], prior7: Stats | None, treatments: 
     eps = episodes(rs, th)
     blocks = by_block(rs, tz)
     when = []
-    for name, lo, hi in BLOCKS:
+    for name, _, _ in BLOCKS:
         if not blocks[name]:
             continue
         b = summarize(blocks[name], start, end, th)
-        line = f"{name.capitalize()} {lo:02d}–{hi:02d} · avg {b.average:.0f} · {pct(b.in_range)} in range"
+        line = f"{name.capitalize()} {BLOCK_HOURS[name]} · avg {b.average:.0f} · {pct(b.in_range)} in range"
         for e in eps:
             if block_of(e.start, tz) == name:
                 line += f" · {e.kind} {span(e, tz)} (" + ("lowest" if e.kind == "low" else "peak") + f" {e.extreme})"
