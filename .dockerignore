@@ -1,0 +1,5 @@
+*
+!requirements.txt
+!nightscout_agent/
+**/__pycache__
+**/*.pyc
