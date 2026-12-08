@@ -50,6 +50,8 @@ jobs:
 
       - name: Render agent.env
         env:
+          ALERT_RELAY_URL: ${{ vars.ALERT_RELAY_URL }}
+          ALERT_TOKEN: ${{ secrets.ALERT_TOKEN }}
           NIGHTSCOUT_URL: ${{ vars.NIGHTSCOUT_URL }}
           REPORT_HOUR: ${{ vars.REPORT_HOUR }}
           STALE_MINUTES: ${{ vars.STALE_MINUTES }}
@@ -70,7 +72,7 @@ jobs:
           mkdir -p stage/context
           cp -r nightscout_agent requirements.txt Dockerfile .dockerignore stage/context/
           (umask 077; : > stage/agent.env)
-          for v in NIGHTSCOUT_URL REPORT_HOUR STALE_MINUTES CHECK_MINUTES TIMEZONE AGENT_BUS_PORT APPROVAL_MODE NIGHTSCOUT_TOKEN NOTIFY_URLS AGENT_BUS_TOKEN APPROVAL_NOTIFY_URLS; do
+          for v in ALERT_RELAY_URL ALERT_TOKEN NIGHTSCOUT_URL REPORT_HOUR STALE_MINUTES CHECK_MINUTES TIMEZONE AGENT_BUS_PORT APPROVAL_MODE NIGHTSCOUT_TOKEN NOTIFY_URLS AGENT_BUS_TOKEN APPROVAL_NOTIFY_URLS; do
             if [ -n "${!v}" ]; then printf '%s=%s\n' "$v" "${!v}" >> stage/agent.env; fi
           done
           publish=""
