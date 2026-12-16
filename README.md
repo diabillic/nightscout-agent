@@ -1,4 +1,4 @@
-# nightscout-agent
+# nightscout
 
 Reads a [Nightscout](https://nightscout.github.io/) site (read-only) and posts to Discord:
 
@@ -70,8 +70,8 @@ the role `readable`, and copy its access token.
 ## Doing a run by hand
 
 ```bash
-docker exec nightscout-agent python -m nightscout_agent check          # prints yesterday's report, sends nothing
-docker exec nightscout-agent touch /var/lib/nightscout-agent/run-now   # posts it, within a minute
+docker exec nightscout python -m nightscout check          # prints yesterday's report, sends nothing
+docker exec nightscout touch /var/lib/nightscout/run-now   # posts it, within a minute
 ```
 
 ## Deployment
@@ -79,7 +79,7 @@ docker exec nightscout-agent touch /var/lib/nightscout-agent/run-now   # posts i
 Every push to `main` runs the tests, then deploys to the Docker host with `agent-deploy`, a small root-owned
 script that builds the image and replaces the container. To run it elsewhere, build the `Dockerfile` and pass the
 settings in `.env.example`. State (which reports went out, an ongoing outage, unsent messages) is in the
-`nightscout-agent-data` volume.
+`nightscout-data` volume.
 
 ### Secrets and variables
 

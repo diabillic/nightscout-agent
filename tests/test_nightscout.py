@@ -3,7 +3,7 @@ from datetime import datetime, timezone
 import pytest
 import requests
 
-from nightscout_agent.nightscout import Nightscout, NightscoutError, Reading, Thresholds
+from nightscout.nightscout import Nightscout, NightscoutError, Reading, Thresholds
 
 BASE, TOKEN = "https://ns.example", "reader-0123456789abcdef"
 

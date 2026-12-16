@@ -1,8 +1,8 @@
 from datetime import date, timedelta
 
-from nightscout_agent.nightscout import Thresholds
-from nightscout_agent.reports import daily, monthly, weekly
-from nightscout_agent.stats import Stats
+from nightscout.nightscout import Thresholds
+from nightscout.reports import daily, monthly, weekly
+from nightscout.stats import Stats
 from tests.helpers import NY, at, flat_day, series
 
 TH = Thresholds()
@@ -125,8 +125,8 @@ def test_no_advice_words():
 
 
 def test_span_across_midnight_and_noon():
-    from nightscout_agent.reports import span
-    from nightscout_agent.stats import Episode
+    from nightscout.reports import span
+    from nightscout.stats import Episode
     assert span(Episode("high", at(D, 23, 40), at(D, 23, 40) + 35 * 60, 250), NY) == "11:40 PM–12:15 AM"
     assert span(Episode("high", at(D, 11, 30), at(D, 12, 45), 250), NY) == "11:30 AM–12:45 PM"
     assert span(Episode("low", at(D, 0, 5), at(D, 0, 25), 60), NY) == "12:05–12:25 AM"

@@ -2,8 +2,8 @@ from datetime import date
 
 import pytest
 
-from nightscout_agent.nightscout import Thresholds
-from nightscout_agent.stats import Insulin, block_of, by_block, day_bounds, episodes, insulin, period_bounds, summarize
+from nightscout.nightscout import Thresholds
+from nightscout.stats import Insulin, block_of, by_block, day_bounds, episodes, insulin, period_bounds, summarize
 from tests.helpers import NY, at, series
 
 TH = Thresholds()

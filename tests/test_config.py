@@ -1,6 +1,6 @@
 import pytest
 
-from nightscout_agent.config import Config
+from nightscout.config import Config
 
 NAMES = ("NIGHTSCOUT_URL", "NIGHTSCOUT_TOKEN", "NOTIFY_URLS", "REPORT_HOUR", "STALE_MINUTES", "CHECK_MINUTES",
          "TIMEZONE", "AGENT_BUS_TOKEN", "AGENT_BUS_PORT", "STATE_DIR")
@@ -19,7 +19,7 @@ def test_defaults(monkeypatch):
     c = Config.from_env()
     assert c.url == "https://ns.example" and c.token == "reader-0123456789abcdef"
     assert (c.report_hour, c.stale_minutes, c.check_minutes, c.timezone) == (7, 30, 5, "America/New_York")
-    assert str(c.tz) == "America/New_York" and c.state_dir == "/var/lib/nightscout-agent"
+    assert str(c.tz) == "America/New_York" and c.state_dir == "/var/lib/nightscout"
 
 
 @pytest.mark.parametrize("kv", [{"NIGHTSCOUT_URL": ""}, {"NIGHTSCOUT_TOKEN": ""}, {"NOTIFY_URLS": ""},

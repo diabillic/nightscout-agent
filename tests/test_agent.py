@@ -1,9 +1,9 @@
 from datetime import date
 
-from nightscout_agent.__main__ import Agent
-from nightscout_agent.config import Config
-from nightscout_agent.nightscout import NightscoutError, Reading, Thresholds
-from nightscout_agent.state import State
+from nightscout.__main__ import Agent
+from nightscout.config import Config
+from nightscout.nightscout import NightscoutError, Reading, Thresholds
+from nightscout.state import State
 from tests.helpers import at, series
 
 MON = date(2026, 11, 30)

@@ -3,7 +3,7 @@
 from datetime import date, datetime
 from zoneinfo import ZoneInfo
 
-from nightscout_agent.nightscout import Reading
+from nightscout.nightscout import Reading
 
 NY = ZoneInfo("America/New_York")
 

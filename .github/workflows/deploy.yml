@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: deploy-nightscout-agent
+  group: deploy-nightscout
   cancel-in-progress: false
 
 jobs:
@@ -30,7 +30,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - name: Build the image
-        run: docker build --pull --build-arg PATCHED_AT="$(date -u +%s)" --build-arg REVISION="$GITHUB_SHA" -t nightscout-agent:ci .
+        run: docker build --pull --build-arg PATCHED_AT="$(date -u +%s)" --build-arg REVISION="$GITHUB_SHA" -t nightscout:ci .
 
   # Deploys only from main, never for pull requests, and only once AGENT_HOST is configured
   # (see README: Secrets and variables), so a fresh clone doesn't queue jobs for a missing runner.
@@ -40,7 +40,7 @@ jobs:
     runs-on: [self-hosted, proxmox]
     env:
       AGENT_HOST: ${{ vars.AGENT_HOST }}
-      AGENT_NAME: nightscout-agent
+      AGENT_NAME: nightscout
       DEPLOY_TARGET: ${{ vars.DEPLOY_TARGET || 'lxc' }}
       BUS_HOST_PORT: ${{ vars.BUS_HOST_PORT }}
     steps:
@@ -67,7 +67,7 @@ jobs:
             [ -n "${!v}" ] || { echo "::error::secret $v is required"; exit 1; }
           done
           mkdir -p stage/context
-          cp -r nightscout_agent requirements.txt Dockerfile .dockerignore stage/context/
+          cp -r nightscout requirements.txt Dockerfile .dockerignore stage/context/
           (umask 077; : > stage/agent.env)
           for v in ALERT_RELAY_URL ALERT_TOKEN NIGHTSCOUT_URL REPORT_HOUR STALE_MINUTES CHECK_MINUTES TIMEZONE AGENT_BUS_PORT APPROVAL_MODE NIGHTSCOUT_TOKEN NOTIFY_URLS AGENT_BUS_TOKEN APPROVAL_NOTIFY_URLS; do
             if [ -n "${!v}" ]; then printf '%s=%s\n' "$v" "${!v}" >> stage/agent.env; fi

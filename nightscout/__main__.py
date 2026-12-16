@@ -1,4 +1,4 @@
-"""Entry point: python -m nightscout_agent [check]
+"""Entry point: python -m nightscout [check]
 
 At REPORT_HOUR: yesterday's daily report; on Mondays also last week's; on the 1st also last month's. Every
 CHECK_MINUTES: says once when the newest reading is more than STALE_MINUTES old, and once when readings are
@@ -24,7 +24,7 @@ from .reports import Days, clock, daily, monthly, weekly
 from .state import State
 from .stats import day_bounds, period_bounds, summarize
 
-log = logging.getLogger("nightscout_agent")
+log = logging.getLogger("nightscout")
 
 TICK = 60
 LOOP_WITHIN = 900  # a monthly report reads two months of readings
@@ -314,7 +314,7 @@ def main() -> None:
     agent = Agent(cfg, State(cfg.state_path), Outbox(cfg.notify_urls, avatar=AVATAR), ns, runtime)
     if cfg.bus_token and cfg.bus_port:
         approvals = Approvals("nightscout", cfg.approval_notify_urls, mode=cfg.approval_mode)
-        serve_mcp("0.0.0.0", cfg.bus_port, cfg.bus_token, agent.tools(), "nightscout-agent", approvals)
+        serve_mcp("0.0.0.0", cfg.bus_port, cfg.bus_token, agent.tools(), "nightscout", approvals)
         health.endpoint("agent bus", f"http://127.0.0.1:{cfg.bus_port}/health")
     log.info("Starting: reports at %02d:00 %s, stale after %d min (checked every %d min), bus=%s",
              cfg.report_hour, cfg.timezone, cfg.stale_minutes, cfg.check_minutes, bool(cfg.bus_token))

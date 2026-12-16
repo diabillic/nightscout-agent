@@ -40,7 +40,7 @@ class Config:
     approval_mode: str = "code"
     approval_notify_urls: list[str] = field(default_factory=list)
 
-    state_dir: str = "/var/lib/nightscout-agent"
+    state_dir: str = "/var/lib/nightscout"
 
     @property
     def tz(self) -> ZoneInfo:
@@ -84,5 +84,5 @@ class Config:
             bus_port=_int("AGENT_BUS_PORT", 8765, 1, 65535),
             approval_mode=os.environ.get("APPROVAL_MODE", "").strip().lower() or "code",
             approval_notify_urls=_list("APPROVAL_NOTIFY_URLS"),
-            state_dir=os.environ.get("STATE_DIR", "").strip() or "/var/lib/nightscout-agent",
+            state_dir=os.environ.get("STATE_DIR", "").strip() or "/var/lib/nightscout",
         )
